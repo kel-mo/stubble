@@ -1,7 +1,7 @@
 Source: stubble
 Section: admin
 Priority: optional
-Maintainer: tobias.heider@canonical.com
+Maintainer: Tobias Heider <tobias.heider@canonical.com>
 Uploaders: Christopher Obbard <obbardc@debian.org>
 Standards-Version: 4.7.2
 Rules-Requires-Root: no

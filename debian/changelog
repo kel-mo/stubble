@@ -1,3 +1,16 @@
+stubble (9-1) unstable; urgency=medium
+
+  [ Tobias Heider ]
+  * Add Qualcomm Glymur CRD
+
+  [ Jami Kettunen ]
+  * hwids: Add Dell Inc. Latitude 5455
+
+  [ Juerg Haefliger ]
+  * hwids: Add HP EliteBook 6 G1q
+
+ -- Tobias Heider <tobias.heider@canonical.com>  Tue, 17 Mar 2026 17:44:46 +0100
+
 stubble (7-3) unstable; urgency=medium
 
   * d/control: Bump Standards-Version to 4.7.3

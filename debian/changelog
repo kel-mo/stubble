@@ -9,7 +9,7 @@ stubble (9-1) unstable; urgency=medium
   [ Juerg Haefliger ]
   * hwids: Add HP EliteBook 6 G1q
 
- -- Tobias Heider <tobias.heider@canonical.com>  Tue, 17 Mar 2026 17:44:46 +0100
+ -- Christopher Obbard <obbardc@debian.org>  Thu, 19 Mar 2026 12:09:30 +0000
 
 stubble (7-3) unstable; urgency=medium
 

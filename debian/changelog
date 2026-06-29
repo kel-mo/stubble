@@ -1,3 +1,11 @@
+stubble (9-2) unstable; urgency=medium
+
+  * d/control: drop unnecessary Rules-Requires-Root field
+  * d/control: bump Standards-Version to 4.7.4
+  * d/control: swap around transposed Vcs-Git and Vcs-Browser fields
+
+ -- Christopher Obbard <obbardc@debian.org>  Mon, 29 Jun 2026 11:53:15 +0100
+
 stubble (9-1) unstable; urgency=medium
 
   [ Tobias Heider ]

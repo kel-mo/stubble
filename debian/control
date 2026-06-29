@@ -2,7 +2,7 @@ Source: stubble
 Section: admin
 Maintainer: Tobias Heider <tobias.heider@canonical.com>
 Uploaders: Christopher Obbard <obbardc@debian.org>
-Standards-Version: 4.7.3
+Standards-Version: 4.7.4
 Vcs-Git: https://salsa.debian.org/debian/stubble
 Vcs-Browser: https://salsa.debian.org/debian/stubble.git
 Homepage: https://github.com/ubuntu/stubble

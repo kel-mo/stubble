@@ -1,3 +1,10 @@
+stubble (10-1) unstable; urgency=medium
+
+  * Update to upstream release v10
+  * d/control: add stubblify dependencies, remove ukify recommends
+
+ -- Tobias Heider <tobias.heider@canonical.com>  Fri, 17 Jul 2026 16:21:30 +0200
+
 stubble (9-2) unstable; urgency=medium
 
   * d/control: drop unnecessary Rules-Requires-Root field

@@ -12,9 +12,16 @@ Build-Depends: debhelper-compat (=13),
 Package: stubble
 Architecture: amd64 arm64 riscv64
 Multi-Arch: foreign
-Depends: ${misc:Depends}, ${shlibs:Depends}, python3:any, python3-libfdt
+Depends: ${misc:Depends},
+         ${shlibs:Depends},
+         python3:any,
+         python3-libfdt,
+         python3-pefile,
+         python3-zstandard,
+Recommends: python3-cryptography,
+            python3-lz4,
+            sbsigntool | pesign,
 Conflicts: stubble-kernel (<< 7-1)
-Suggests: systemd-ukify
 Description: UEFI kernel stub with device-tree loading capability
  Small Linux kernel EFI boot stub bundling device trees, a CHID database
  and the kernel. The stub finds a matching device tree based on CHIDs

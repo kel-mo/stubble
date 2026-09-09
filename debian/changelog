@@ -1,3 +1,9 @@
+stubble (13-1) unstable; urgency=medium
+
+  * Update to upstream release v13
+
+ -- Tobias Heider <tobias.heider@canonical.com>  Wed, 09 Sep 2026 11:23:09 +0200
+
 stubble (12-1) unstable; urgency=medium
 
   * Update to upstream release v12

@@ -1,0 +1,49 @@
+From: Christopher Obbard <chris.obbard@oss.qualcomm.com>
+Date: Wed, 30 Sep 2026 10:01:21 +0100
+Subject: Makefile: set EFI_MACHINE_TYPE_NAME per architecture
+
+EFI_MACHINE_TYPE_NAME was hardcoded to "x64" regardless of the target
+architecture. Derive it from ARCH using the UEFI architecture names
+(x64, aa64, riscv64).
+
+Forwarded: https://github.com/ubuntu/stubble/pull/93
+Signed-off-by: Christopher Obbard <chris.obbard@oss.qualcomm.com>
+---
+ Make.defaults | 2 +-
+ Makefile      | 3 +++
+ 2 files changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/Make.defaults b/Make.defaults
+index 482aa8c..ccbaa54 100644
+--- a/Make.defaults
++++ b/Make.defaults
+@@ -9,7 +9,7 @@ endif
+ CFLAGS += -mstack-protector-guard=global
+ CFLAGS += -DCOLOR_NORMAL=0x0f
+ CFLAGS += -fno-lto
+-CFLAGS += '-DEFI_MACHINE_TYPE_NAME="x64"'
++CFLAGS += '-DEFI_MACHINE_TYPE_NAME="$(EFI_ARCH)"'
+ CFLAGS += '-DGIT_VERSION="1.0-ubuntu0"'
+ CFLAGS += -O2
+ 
+diff --git a/Makefile b/Makefile
+index c4a7de9..b7a1a88 100644
+--- a/Makefile
++++ b/Makefile
+@@ -7,13 +7,16 @@ MIN_SECTIONS?=2048
+ include ./Make.defaults
+ 
+ ifeq ($(ARCH),x86_64)
++	EFI_ARCH = x64
+ 	CFLAGS += -m64 -march=x86-64 -mno-red-zone -mgeneral-regs-only -maccumulate-outgoing-args
+ 	LDFLAGS += -m64
+ endif
+ ifeq ($(ARCH),aarch64)
++	EFI_ARCH = aa64
+ 	CFLAGS += -mgeneral-regs-only
+ endif
+ ifeq ($(ARCH),riscv64)
++	EFI_ARCH = riscv64
+ 	CFLAGS += -march=rv64gc -mabi=lp64d -mcmodel=medany
+ endif
+ 

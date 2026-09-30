@@ -1,0 +1,32 @@
+From: Christopher Obbard <chris.obbard@oss.qualcomm.com>
+Date: Wed, 30 Sep 2026 10:02:31 +0100
+Subject: Makefile: install stub with EFI architecture suffix
+
+Install the stub as stubble<efiarch>.efi (e.g. stubblex64.efi,
+stubbleaa64.efi), following the systemd-boot naming convention, so
+that stubs for several architectures can be installed side by side.
+
+The Debian packaging changes (which go along with this patch) will
+install the newly-named EFI stub into the stubble-efi package,
+which stubble depends on. Stubble will ship a symbolic link to
+the EFI stub, keeping compatibility with existing users.
+
+Forwarded: https://github.com/ubuntu/stubble/pull/93
+Signed-off-by: Christopher Obbard <chris.obbard@oss.qualcomm.com>
+---
+ Makefile | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/Makefile b/Makefile
+index b7a1a88..4826a01 100644
+--- a/Makefile
++++ b/Makefile
+@@ -43,7 +43,7 @@ install: stubble.efi stubblify
+ 	install -m 755 -d ${DESTDIR}${PREFIX}/bin
+ 	install -m 755 -t ${DESTDIR}${PREFIX}/bin stubblify
+ 	install -m 755 -d ${DESTDIR}${PREFIX}/lib/stubble
+-	install -m 644 -t ${DESTDIR}${PREFIX}/lib/stubble stubble.efi
++	install -m 644 stubble.efi ${DESTDIR}${PREFIX}/lib/stubble/stubble$(EFI_ARCH).efi
+ 	install -m 755 -d ${DESTDIR}${PREFIX}/share/stubble/hwids
+ 	install -m 644 -t ${DESTDIR}${PREFIX}/share/stubble/hwids hwids/json/*
+ 	install -m 644 -t ${DESTDIR}${PREFIX}/share/stubble machdb.txt

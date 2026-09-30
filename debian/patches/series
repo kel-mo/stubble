@@ -1,1 +1,2 @@
 0001-Makefile-set-EFI_MACHINE_TYPE_NAME-per-architecture.patch
+0002-Makefile-install-stub-with-EFI-architecture-suffix.patch

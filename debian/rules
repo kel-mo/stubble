@@ -6,6 +6,12 @@ include /usr/share/dpkg/pkg-info.mk
 # Build for the host architecture rather than the build machine's (uname -m)
 export ARCH := $(DEB_HOST_GNU_CPU)
 
+# EFI architecture name used as the stub file name suffix
+EFI_ARCH_amd64 := x64
+EFI_ARCH_arm64 := aa64
+EFI_ARCH_riscv64 := riscv64
+EFI_ARCH := $(EFI_ARCH_$(DEB_HOST_ARCH))
+
 %:
 	PREFIX=/usr dh $@
 
@@ -14,3 +20,7 @@ override_dh_clean:
 	sed -e "s,@DEBIAN_VERSION@,$(DEB_VERSION)," \
 	    -e "s,@UPSTREAM_VERSION@,$(DEB_VERSION_UPSTREAM)," \
 	    debian/sbat.in > debian/sbat
+
+# Compatibility symlink for users of the unsuffixed stub path
+execute_after_dh_install:
+	dh_link -pstubble usr/lib/stubble/stubble$(EFI_ARCH).efi usr/lib/stubble/stubble.efi

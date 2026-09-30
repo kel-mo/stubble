@@ -18,6 +18,7 @@ Depends: ${misc:Depends},
          python3-libfdt,
          python3-pefile,
          python3-zstandard,
+         stubble-efi (= ${binary:Version}),
 Recommends: python3-cryptography,
             python3-lz4,
             sbsigntool | pesign,
@@ -26,3 +27,19 @@ Description: UEFI kernel stub with device-tree loading capability
  Small Linux kernel EFI boot stub bundling device trees, a CHID database
  and the kernel. The stub finds a matching device tree based on CHIDs
  generated from SMBIOS and loads it before executing the embedded kernel.
+ .
+ This package contains the stubblify tool, the CHID database and a
+ compatibility symlink to the stub for the native architecture.
+
+Package: stubble-efi
+Architecture: amd64 arm64 riscv64
+Multi-Arch: same
+Depends: ${misc:Depends}
+Description: UEFI kernel stub with device-tree loading capability - EFI binary
+ Small Linux kernel EFI boot stub bundling device trees, a CHID database
+ and the kernel. The stub finds a matching device tree based on CHIDs
+ generated from SMBIOS and loads it before executing the embedded kernel.
+ .
+ This package contains the stub as /usr/lib/stubble/stubble<efiarch>.efi.
+ Packages for several architectures can be installed at the same time,
+ e.g. to build images for a foreign architecture.

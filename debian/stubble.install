@@ -1,2 +1,4 @@
 debian/sbat usr/share/stubble/
 hwids/finddtbs.py usr/libexec/stubble
+usr/bin/stubblify
+usr/share/stubble/

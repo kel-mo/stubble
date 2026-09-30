@@ -1,6 +1,10 @@
 #!/usr/bin/make -f
 
+include /usr/share/dpkg/architecture.mk
 include /usr/share/dpkg/pkg-info.mk
+
+# Build for the host architecture rather than the build machine's (uname -m)
+export ARCH := $(DEB_HOST_GNU_CPU)
 
 %:
 	PREFIX=/usr dh $@

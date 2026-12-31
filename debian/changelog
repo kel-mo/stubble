@@ -1,3 +1,13 @@
+stubble (15-1.1) UNRELEASED; urgency=medium
+
+  * Non-maintainer upload.
+  * Split the EFI stub into stubble-efi, Multi-Arch: same, so a cross
+    build gets the target's stub. This is Debian bug #1157801, patches
+    by Christopher Obbard:
+  * https://salsa.debian.org/debian/stubble/-/merge_requests/3
+
+ -- Kel Modderman <kelvmod@gmail.com>  Thu, 31 Dec 2026 11:11:14 +1000
+
 stubble (15-1) unstable; urgency=medium
 
   * Update to upstream release v15
